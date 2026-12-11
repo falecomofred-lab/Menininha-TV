@@ -1,0 +1,21 @@
+{
+  "name": "Menininha TV",
+  "short_name": "Menininha TV",
+  "description": "Sua biblioteca pessoal e TV ao vivo na rede de casa.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "lang": "pt-BR",
+  "categories": ["entertainment", "video"],
+  "icons": [
+    {
+      "src": "/menininha.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

@@ -1,0 +1,17 @@
+Coloque aqui seus videos.
+
+  midia/
+    Filmes/
+      O Auto da Compadecida (2000).mp4
+      O Auto da Compadecida (2000).jpg      <- capa opcional, mesmo nome
+    Series/
+      Chaves/
+        Chaves S01E01 - A Casa da Bruxa.mp4
+        Chaves S01E02.mp4
+        poster.jpg                          <- capa da serie
+
+Formato recomendado: MP4 (H.264 + AAC). E o unico que toca em qualquer
+navegador, celular e smart TV sem conversao. MKV e AVI aparecem na lista,
+mas podem nao tocar - depende do codec de dentro do arquivo.
+
+Depois de adicionar arquivos, clique em "Atualizar acervo" no aplicativo.

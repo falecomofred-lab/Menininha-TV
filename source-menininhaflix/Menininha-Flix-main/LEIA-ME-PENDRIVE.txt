@@ -1,0 +1,66 @@
+===========================================================
+  MenininhaFlix - rodando a partir do pendrive
+===========================================================
+
+O QUE NAO FUNCIONA
+------------------
+Plugar este pendrive direto na porta USB da smart TV NAO funciona.
+
+A porta USB da TV e um leitor de midia: ela lista MP4, JPG e MP3.
+Ela nao executa programa. O MenininhaFlix e um servidor Python mais
+uma interface web - precisa de um computador para rodar.
+
+Nao e limitacao do projeto: nenhuma smart TV comum executa programa
+de pendrive. O sistema da TV (Tizen na Samsung, webOS na LG) so roda
+aplicativo assinado, instalado pela loja do fabricante.
+
+
+O QUE FUNCIONA
+--------------
+
+CAMINHO 1 - Computador ligado na TV pelo cabo HDMI
+  1. Plugue o pendrive em qualquer PC com Windows
+  2. Ligue o PC na TV pelo HDMI
+  3. Abra o pendrive e de dois cliques em start.bat
+  4. A TV vira o monitor. Use o teclado: setas navegam, Enter abre
+  Nao precisa de wifi, firewall nem endereco de IP.
+
+CAMINHO 2 - PC em qualquer lugar da casa, TV abre pelo navegador
+  1. Plugue o pendrive no PC e rode start.bat
+  2. O script mostra dois enderecos, por exemplo:
+        Neste computador:  http://localhost:8000
+        Na TV ou celular:  http://192.168.0.15:8000
+  3. Abra o navegador da smart TV e digite o SEGUNDO endereco
+  4. TV e PC precisam estar na mesma rede wifi
+  5. Na primeira vez o Windows pergunta sobre o Firewall: escolha
+     PERMITIR em "redes privadas"
+  O PC precisa ficar ligado enquanto alguem assiste.
+
+CAMINHO 3 - Mini PC ou Raspberry Pi atras da TV
+  Copie a pasta do pendrive para o aparelho e rode start.sh.
+  E o unico jeito de nao depender do seu computador ligado.
+
+
+PRIMEIRA VEZ EM CADA COMPUTADOR
+-------------------------------
+Demora alguns minutos: o script instala as dependencias do Python.
+Nas vezes seguintes abre em segundos.
+
+Se o computador nao tiver Python, instale de python.org e marque
+a opcao "Add Python to PATH" durante a instalacao.
+
+
+TROCANDO DE COMPUTADOR
+----------------------
+O ambiente Python guarda o caminho absoluto de onde foi criado. Ao
+levar o pendrive para outro PC - ou quando ele monta como F: em vez
+de E: - esse ambiente para de funcionar.
+
+O start.bat detecta isso sozinho e recria o ambiente. Voce so vai
+ver a mensagem "o ambiente nao funciona neste computador, recriando"
+e esperar alguns minutos. Nada quebra.
+
+
+PARA PARAR
+----------
+Feche a janela preta ou aperte Ctrl+C nela.

@@ -1,0 +1,8 @@
+# Renomeie este arquivo para .gitignore ao versionar o projeto.
+node_modules/
+dist/
+venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store

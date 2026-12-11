@@ -1,0 +1,22 @@
+# A chave do TMDB mora aqui. Nunca vai junto com o projeto.
+backend/.env
+
+# Cache de capas baixadas do TMDB (recriado com um clique)
+backend/dados/
+
+# Seus videos: nao pertencem ao codigo
+midia/*
+!midia/LEIA-ME.txt
+!midia/Filmes/
+!midia/Series/
+midia/Filmes/*
+midia/Series/*
+
+# Gerados
+backend/venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/dist/
+ultimo-erro.txt

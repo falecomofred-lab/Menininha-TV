@@ -1,0 +1,17 @@
+build/
+.gradle/
+.idea/
+local.properties
+*.apk
+.cxx/
+captures/
+
+_gradle-bootstrap/
+.gradle-user/
+*.zip
+.kotlin/
+
+_gradle-bootstrap/
+.gradle-user/
+*.zip
+.kotlin/

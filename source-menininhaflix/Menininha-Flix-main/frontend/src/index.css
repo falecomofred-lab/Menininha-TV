@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #141414;
+  color: white;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  min-width: 320px;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+
+html {
+  background: #141414;
+  color-scheme: dark;
+}
+
+/* O anel é o cursor do controle remoto: nunca escondê-lo em uma TV. */
+:focus-visible {
+  outline: 3px solid #e50914;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1600px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* as fileiras precisam de folga vertical: o card cresce no hover e nao pode
+   ser cortado pelo overflow-x da fileira */
+.no-scrollbar {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* --- animacoes --- */
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1.1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.25) translate3d(-1.5%, -1.5%, 0);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 12s ease-out forwards;
+}
+
+@keyframes slidein {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slidein {
+  animation: slidein 0.6s ease-out both;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fadein {
+  animation: fadein 0.4s ease-out both;
+}
+
+/* respeita quem pediu menos movimento no sistema operacional */
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .animate-slidein,
+  .animate-fadein {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}

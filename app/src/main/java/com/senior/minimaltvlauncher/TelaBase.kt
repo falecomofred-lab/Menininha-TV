@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 
 /** Onde e quanto a Menininha aparece numa tela. Tamanhos em dp; fracao usa a tela inteira. */
@@ -89,7 +90,7 @@ internal open class TelaBase(
                 shape = GradientDrawable.OVAL
                 gradientType = GradientDrawable.RADIAL_GRADIENT
                 gradientRadius = largura * 0.7f
-                colors = intArrayOf(0x5538BDF8, 0x221D63DC, 0x00020617)
+                colors = intArrayOf(0x55AEB8C4, 0x222446D8, 0x000F1C36)
             }
         }, posicao((largura * 1.15f).toInt(), auraAltura))
 
@@ -108,14 +109,25 @@ internal open class TelaBase(
     private fun criarRodape(context: Context): View = FrameLayout(context).apply {
         addView(View(context).apply { setBackgroundColor(Tema.BORDA) },
             FrameLayout.LayoutParams(-1, dp(1), Gravity.TOP))
-        addView(TextView(context).apply {
+        // Rodape da identidade: o desenho Gata-TV ao lado de "Venure · venure.com.br".
+        val assinatura = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            contentDescription = Tema.RODAPE
+        }
+        assinatura.addView(ImageView(context).apply {
+            setImageResource(R.drawable.ic_gata_tv)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(dp(20), dp(20)).apply { rightMargin = dp(8) })
+        assinatura.addView(TextView(context).apply {
             text = Tema.RODAPE
             textSize = 13f * escala
             letterSpacing = 0.06f
             typeface = Fontes.corpoMedio(context)
             setTextColor(Tema.TEXTO_2)
-            gravity = Gravity.CENTER
-            contentDescription = Tema.RODAPE
-        }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, -1, Gravity.CENTER))
+            gravity = Gravity.CENTER_VERTICAL
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, -1))
+        addView(assinatura, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, -1, Gravity.CENTER))
     }
 }

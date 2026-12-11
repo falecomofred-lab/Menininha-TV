@@ -171,7 +171,7 @@ class MainActivity : ComponentActivity() {
         val shade = View(this).apply {
             background = GradientDrawable(
                 GradientDrawable.Orientation.LEFT_RIGHT,
-                intArrayOf(navy, navy, 0xCC020617.toInt(), 0x00020617),
+                intArrayOf(navy, navy, 0xCC0F1C36.toInt(), 0x000F1C36),
             )
         }
         root.area.addView(shade, FrameLayout.LayoutParams(-1, -1))
@@ -184,13 +184,12 @@ class MainActivity : ComponentActivity() {
             alpha = 0f
             translationY = dp(12).toFloat()
         }
-        copy.addView(TextView(this).apply {
-            text = "MENININHA TV"
-            textSize = sp(18)
-            letterSpacing = 0.12f
-            typeface = Fontes.titulo(this)
-            setTextColor(cyan)
-        })
+        copy.addView(ImageView(this).apply {
+            setImageResource(R.drawable.logo_menininha_tv)
+            adjustViewBounds = true
+            scaleType = ImageView.ScaleType.FIT_START
+            contentDescription = "Menininha TV"
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)))
         copy.addView(TextView(this).apply {
             text = "Uma nova forma\nde assistir."
             textSize = sp(38)
@@ -233,7 +232,7 @@ class MainActivity : ComponentActivity() {
             setTextColor(Tema.TEXTO_2)
             gravity = Gravity.CENTER
             setPadding(dp(16), dp(10), dp(16), dp(10))
-            background = rounded(0x66020617, dp(18))
+            background = rounded(0x660F1C36, dp(18))
         }
         root.area.addView(
             skip,
@@ -583,12 +582,13 @@ class MainActivity : ComponentActivity() {
         }
         root.area.addView(content, FrameLayout.LayoutParams(-1, -1))
         val header = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
-        val brand = TextView(this).apply {
-            text = "MENININHA TV"
-            textSize = sp(25)
-            typeface = Fontes.titulo(this)
-            setTextColor(destaque)
-            letterSpacing = 0.04f
+        val brand = FrameLayout(this).apply {
+            addView(ImageView(this@MainActivity).apply {
+                setImageResource(R.drawable.logo_menininha_tv)
+                adjustViewBounds = true
+                scaleType = ImageView.ScaleType.FIT_START
+                contentDescription = "Menininha TV"
+            }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(36), Gravity.LEFT or Gravity.CENTER_VERTICAL))
         }
         header.addView(brand, LinearLayout.LayoutParams(0, dp(42), 1f))
         val backToHome = TextView(this).apply {
@@ -638,7 +638,7 @@ class MainActivity : ComponentActivity() {
         hero.addView(View(this).apply {
             background = GradientDrawable(
                 GradientDrawable.Orientation.LEFT_RIGHT,
-                intArrayOf(0xFF0F172A.toInt(), 0xE60F172A.toInt(), 0x350F172A, Color.TRANSPARENT),
+                intArrayOf(0xFF1B2B4F.toInt(), 0xE61B2B4F.toInt(), 0x351B2B4F, Color.TRANSPARENT),
             )
         }, FrameLayout.LayoutParams(-1, -1))
         val heroCopy = LinearLayout(this).apply {
@@ -999,7 +999,7 @@ class MainActivity : ComponentActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(10), dp(6), dp(14), dp(6))
-            background = rounded(0x66020617, dp(16))
+            background = rounded(0x660F1C36, dp(16))
             alpha = 0.85f
         }
         selo.addView(ImageView(this).apply {
@@ -1149,7 +1149,7 @@ private class TechBackdropView(context: android.content.Context) : View(context)
         val w = width.toFloat(); val h = height.toFloat()
         canvas.drawColor(Tema.FUNDO)
         fill.shader = android.graphics.LinearGradient(0f, 0f, w, h,
-            intArrayOf(Color.rgb(2, 6, 23), Color.rgb(8, 14, 32), Color.rgb(15, 23, 42)), null, android.graphics.Shader.TileMode.CLAMP)
+            intArrayOf(Color.rgb(15, 28, 54), Color.rgb(22, 38, 72), Color.rgb(27, 43, 79)), null, android.graphics.Shader.TileMode.CLAMP)
         canvas.drawRect(0f, 0f, w, h, fill); fill.shader = null
         // Luzes difusas nas bordas deixam o conteúdo central limpo e legível.
         fill.color = 0x183F88B9
@@ -1205,12 +1205,12 @@ private class FireworksView(context: android.content.Context) : View(context) {
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private var seconds = 0f
     private val bursts = listOf(
-        Burst(.16f, .26f, .15f, Color.rgb(56, 189, 248)),
-        Burst(.36f, .18f, .95f, Color.rgb(29, 99, 220)),
-        Burst(.51f, .34f, 1.78f, Color.rgb(125, 211, 252)),
-        Burst(.68f, .20f, 2.62f, Color.rgb(248, 250, 252)),
-        Burst(.84f, .31f, 3.46f, Color.rgb(56, 189, 248)),
-        Burst(.27f, .46f, 4.28f, Color.rgb(96, 165, 250)),
+        Burst(.16f, .26f, .15f, Color.rgb(210, 220, 90)),
+        Burst(.36f, .18f, .95f, Color.rgb(36, 70, 216)),
+        Burst(.51f, .34f, 1.78f, Color.rgb(174, 184, 196)),
+        Burst(.68f, .20f, 2.62f, Color.rgb(243, 245, 241)),
+        Burst(.84f, .31f, 3.46f, Color.rgb(210, 220, 90)),
+        Burst(.27f, .46f, 4.28f, Color.rgb(123, 147, 255)),
     )
     private val animation = ValueAnimator.ofFloat(0f, 5.6f).apply {
         duration = 5600L

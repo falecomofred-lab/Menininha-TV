@@ -10,8 +10,6 @@ import android.graphics.RadialGradient
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.text.SpannableString
-import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -19,7 +17,6 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import kotlin.math.min
 import kotlin.random.Random
 
 /** Home do Menininha TV, desenhada para tela de 10 pés e navegação por controle remoto. */
@@ -75,18 +72,13 @@ internal class MenininhaHomeScreen(
             isFocusable = false
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
-        brand.addView(PlayMarkView(context), LinearLayout.LayoutParams(dp(42), dp(46)))
-        val wordmark = TextView(context).apply {
-            val label = SpannableString("Menininha TV")
-            label.setSpan(ForegroundColorSpan(Color.WHITE), 0, 9, SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE)
-            label.setSpan(ForegroundColorSpan(CYAN), 10, 12, SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE)
-            text = label
-            textSize = sp(25)
-            typeface = Fontes.titulo(this)
-            setPadding(dp(10), 0, 0, 0)
+        // Logo oficial Gata-TV (identidade Menininha TV 1.0), desenhado em vetor: fica nitido em qualquer TV.
+        brand.addView(ImageView(context).apply {
+            setImageResource(R.drawable.logo_menininha_tv)
+            adjustViewBounds = true
+            scaleType = ImageView.ScaleType.FIT_START
             contentDescription = "Menininha TV"
-        }
-        brand.addView(wordmark, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, -2))
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(40)))
         header.addView(brand, LinearLayout.LayoutParams(0, -1, 1f))
 
         val nav = LinearLayout(context).apply {
@@ -164,7 +156,7 @@ internal class MenininhaHomeScreen(
             text = "▶   Assistir agora"
             textSize = sp(23)
             typeface = Fontes.titulo(this)
-            setTextColor(Tema.TEXTO)
+            setTextColor(Tema.FUNDO)
             gravity = Gravity.CENTER
             isFocusable = true
             isFocusableInTouchMode = false
@@ -299,22 +291,22 @@ internal class MenininhaHomeScreen(
     }
 
     private fun tabBackground(selected: Boolean, focused: Boolean) = GradientDrawable().apply {
-        setColor(if (focused) 0x4438BDF8 else if (selected) 0x2238BDF8 else Color.TRANSPARENT)
+        setColor(if (focused) 0x44D2DC5A else if (selected) 0x22D2DC5A else Color.TRANSPARENT)
         cornerRadius = dp(28).toFloat()
         setStroke(dp(if (focused || selected) 2 else 1), if (focused || selected) CYAN else Color.TRANSPARENT)
     }
 
     private fun ctaBackground(focused: Boolean) = GradientDrawable(
         GradientDrawable.Orientation.LEFT_RIGHT,
-        intArrayOf(LIME, Tema.DESTAQUE),
+        intArrayOf(Tema.DESTAQUE, Tema.DESTAQUE),
     ).apply {
         cornerRadius = dp(34).toFloat()
-        setStroke(dp(if (focused) 3 else 1), if (focused) Color.WHITE else 0xCC38BDF8.toInt())
+        setStroke(dp(if (focused) 3 else 1), if (focused) Color.WHITE else 0xCCD2DC5A.toInt())
     }
 
     private fun serviceBackground(base: Int, edge: Int, focused: Boolean) = GradientDrawable(
         GradientDrawable.Orientation.TL_BR,
-        intArrayOf(darken(base), base, Color.rgb(7, 12, 27)),
+        intArrayOf(darken(base), base, Color.rgb(12, 22, 44)),
     ).apply {
         cornerRadius = dp(15).toFloat()
         setStroke(dp(if (focused) 3 else 1), if (focused) Color.WHITE else edge)
@@ -339,43 +331,10 @@ internal class MenininhaHomeScreen(
             super.onSizeChanged(w, h, oldw, oldh)
             if (w > 0) paint.shader = LinearGradient(
                 0f, 0f, w.toFloat(), 0f,
-                intArrayOf(LIME, Tema.DESTAQUE),
+                intArrayOf(Tema.TEXTO_2, Tema.DESTAQUE),
                 null,
                 Shader.TileMode.CLAMP,
             )
-        }
-    }
-
-    private class PlayMarkView(context: Context) : View(context) {
-        private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND }
-        override fun onDraw(canvas: Canvas) {
-            super.onDraw(canvas)
-            val size = min(width, height).toFloat()
-            val x = (width - size) / 2f
-            val y = (height - size) / 2f
-            val outer = Path().apply {
-                moveTo(x + size * .24f, y + size * .12f)
-                quadTo(x + size * .15f, y + size * .08f, x + size * .15f, y + size * .20f)
-                lineTo(x + size * .15f, y + size * .80f)
-                quadTo(x + size * .15f, y + size * .94f, x + size * .28f, y + size * .87f)
-                lineTo(x + size * .83f, y + size * .56f)
-                quadTo(x + size * .94f, y + size * .50f, x + size * .82f, y + size * .43f)
-                close()
-            }
-            paint.strokeWidth = size * .085f
-            paint.shader = LinearGradient(x, y, x + size, y + size, CYAN, LIME, Shader.TileMode.CLAMP)
-            canvas.drawPath(outer, paint)
-            paint.shader = null
-            paint.style = Paint.Style.FILL
-            paint.color = LIME
-            val inner = Path().apply {
-                moveTo(x + size * .39f, y + size * .32f)
-                lineTo(x + size * .68f, y + size * .50f)
-                lineTo(x + size * .39f, y + size * .68f)
-                close()
-            }
-            canvas.drawPath(inner, paint)
-            paint.style = Paint.Style.STROKE
         }
     }
 
@@ -436,11 +395,11 @@ internal class MenininhaHomeScreen(
             val w = width.toFloat(); val h = height.toFloat()
             canvas.drawColor(NAVY)
             base.shader = LinearGradient(0f, 0f, w, h,
-                intArrayOf(Color.rgb(2, 6, 23), Color.rgb(8, 14, 32), Color.rgb(2, 6, 23)),
+                intArrayOf(Color.rgb(15, 28, 54), Color.rgb(22, 38, 72), Color.rgb(15, 28, 54)),
                 null, Shader.TileMode.CLAMP)
             canvas.drawRect(0f, 0f, w, h, base)
             base.shader = RadialGradient(w * .81f, h * .40f, w * .42f,
-                intArrayOf(0x4538BDF8, 0x141D63DC, 0x00020617), null, Shader.TileMode.CLAMP)
+                intArrayOf(0x457B93FF, 0x142446D8, 0x000F1C36), null, Shader.TileMode.CLAMP)
             canvas.drawRect(0f, 0f, w, h, base)
             base.shader = null
 
@@ -448,24 +407,24 @@ internal class MenininhaHomeScreen(
             val planetY = h * .12f
             val planetR = w * .19f
             base.shader = RadialGradient(planetX - planetR * .28f, planetY - planetR * .30f, planetR * 1.7f,
-                intArrayOf(0xB738BDF8.toInt(), 0x781D63DC, 0x3A1D63DC, 0x15162038),
+                intArrayOf(0xB77B93FF.toInt(), 0x782446D8, 0x3A2446D8, 0x1524365E),
                 floatArrayOf(0f, .42f, .77f, 1f), Shader.TileMode.CLAMP)
             canvas.drawCircle(planetX, planetY, planetR, base)
             base.shader = null
-            trailPaint.color = 0x2438BDF8
+            trailPaint.color = 0x247B93FF
             trailPaint.strokeWidth = 2f * density
             val orbit = Path().apply {
                 moveTo(w * .39f, h * .48f)
                 cubicTo(w * .55f, h * .08f, w * .73f, h * .06f, w * .99f, h * .25f)
             }
             canvas.drawPath(orbit, trailPaint)
-            trailPaint.color = 0x221D63DC
+            trailPaint.color = 0x222446D8
             trailPaint.strokeWidth = 1f * density
             canvas.drawPath(Path().apply {
                 moveTo(w * .52f, h * .58f)
                 cubicTo(w * .70f, h * .38f, w * .80f, h * .26f, w, h * .17f)
             }, trailPaint)
-            trailPaint.color = 0x3A38BDF8
+            trailPaint.color = 0x3A7B93FF
             trailPaint.strokeWidth = 2.5f * density
             canvas.drawPath(Path().apply {
                 moveTo(w * .46f, h * .70f)
@@ -484,7 +443,6 @@ internal class MenininhaHomeScreen(
     companion object {
         private val NAVY = Tema.FUNDO
         private val CYAN = Tema.DESTAQUE
-        private val LIME = Tema.AZUL
 
         /** Escala de textos e medidas conforme a altura da TV. */
         fun escalaDaTela(context: Context): Float {
